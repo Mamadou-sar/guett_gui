@@ -1,35 +1,88 @@
-import { Tabs } from 'expo-router';
-import React from 'react';
+import Ionicons from '@expo/vector-icons/Ionicons';
+import {Tabs} from 'expo-router';
 
-import { HapticTab } from '@/components/haptic-tab';
-import { IconSymbol } from '@/components/ui/icon-symbol';
-import { Colors } from '@/constants/theme';
-import { useColorScheme } from '@/hooks/use-color-scheme';
-
-export default function TabLayout() {
-  const colorScheme = useColorScheme();
-
-  return (
-    <Tabs
-      screenOptions={{
-        tabBarActiveTintColor: Colors[colorScheme ?? 'light'].tint,
-        headerShown: false,
-        tabBarButton: HapticTab,
-      }}>
-      <Tabs.Screen
-        name="index"
-        options={{
-          title: 'Home',
-          tabBarIcon: ({ color }) => <IconSymbol size={28} name="house.fill" color={color} />,
-        }}
-      />
-      <Tabs.Screen
-        name="explore"
-        options={{
-          title: 'Explore',
-          tabBarIcon: ({ color }) => <IconSymbol size={28} name="paperplane.fill" color={color} />,
-        }}
-      />
-    </Tabs>
-  );
-}
+const TabLayout = () => {
+    return (
+        <Tabs
+            screenOptions={{
+                tabBarActiveTintColor: '#F97A00',
+                tabBarStyle: {backgroundColor: '#16610E'},
+                tabBarInactiveTintColor: 'white',
+            }}
+        >
+            <Tabs.Screen
+                name='index'
+                options={{
+                    headerShown: false,
+                    title: 'Home',
+                    tabBarIcon: ({color}) => (
+                        <Ionicons name='home-outline'
+                                  size={25}
+                                  color={color}/>
+                    ),
+                }}
+            />
+            <Tabs.Screen
+                name='reels'
+                options={{
+                    headerShown: false,
+                    title: 'Reels',
+                    tabBarIcon: ({color}) => (
+                        <Ionicons name='film-outline'
+                                  size={25}
+                                  color={color}/>
+                    ),
+                }}
+            />
+            <Tabs.Screen
+                name='amis'
+                options={{
+                    headerShown: false,
+                    title: 'Amis',
+                    tabBarIcon: ({color}) => (
+                        <Ionicons name='people-outline'
+                                  size={25}
+                                  color={color}/>
+                    ),
+                }}
+            />
+            <Tabs.Screen
+                name='marketplace'
+                options={{
+                    headerShown: false,
+                    title: 'Marketplace',
+                    tabBarIcon: ({color}) => (
+                        <Ionicons name='cart-outline'
+                                  size={25}
+                                  color={color}/>
+                    ),
+                }}
+            />
+            <Tabs.Screen
+                name='notifications'
+                options={{
+                    headerShown: false,
+                    title: 'Notifications',
+                    tabBarIcon: ({color}) => (
+                        <Ionicons name='notifications-outline'
+                                  size={25}
+                                  color={color}/>
+                    ),
+                }}
+            />
+            <Tabs.Screen
+                name='settings'
+                options={{
+                    headerShown: false,
+                    title: 'Settings',
+                    tabBarIcon: ({color}) => (
+                        <Ionicons name='cog-outline'
+                                  size={25}
+                                  color={color}/>
+                    ),
+                }}
+            />
+        </Tabs>
+    );
+};
+export default TabLayout;
